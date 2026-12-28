@@ -1,8 +1,12 @@
 # Đặt vào .github/workflows/review-on-merge.yml của repo cần review.
-name: Review on merge
+name: Review PR
 on:
+  pull_request:
+    branches: [main, master]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, master]
 jobs:
   review:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
     uses: bamboosg/GoogleAppScript/.github/workflows/notify-review.yml@main

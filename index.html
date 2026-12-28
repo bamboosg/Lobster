@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chuỗi ngày không bia</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Chuỗi ngày không bia, không ăn khuya">
+<meta property="og:description" content="Xem mình đã giữ được bao nhiêu ngày liên tiếp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2a1838;--soft:#f4eef8;--line:#8d7c9b;--mute:#655673;--red:#cf2338;--beer:#ffc02e;--night:#3a2260;--moon:#fff0c2;--dot:#6a45a8;--x:#cf2338;--band:#4b2f78;--bandink:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b1226;--ink:#f7efff;--soft:#2a1d3a;--line:#8f7fa3;--mute:#c0b1cf;--dot:#c9a9ff;--x:#ff7a88;--band:#c9a9ff;--bandink:#2a1838}}
+.view .edit{display:none!important}.view .two{grid-template-columns:minmax(0,1fr)}.view .cal button{cursor:default;opacity:1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0}
+h2{font-size:28px}
+p{margin:0}
+main{max-width:1080px;margin:auto;padding:0 max(16px,3vw)}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="view">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.half{padding:18px 10px 20px;text-align:center;display:grid;justify-items:center;align-content:start;gap:6px;overflow:hidden}
+.half.beer{background:var(--beer);color:#2a1838}
+.half.late{background:var(--night);color:#fff}
+.half h2{font-size:clamp(19px,3.4vw,32px)}
+.pic{position:relative;width:min(76%,200px);aspect-ratio:1;display:grid;place-items:center}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pic div{position:relative;display:grid}
+.pic .num{font-size:clamp(50px,9vw,84px);font-weight:800;line-height:.9}
+.pic span{font-weight:600;font-size:14px}
+.beer .pic div{color:#fff}.late .pic div{color:#3a2260}
+.half b{font-weight:600}.half p{font-size:clamp(13px,1.8vw,16px)}
+</style>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Chuỗi ngày không bia, không ăn khuya</h1>
+<div class="hero">
+ <section class="half beer" aria-live="polite"><h2>Không uống bia</h2>
+  <div class="pic"><svg viewBox="-110 -110 220 220" aria-hidden="true"><path class="cap" transform="translate(5 7)" fill="#d99200"/><path class="cap" fill="#cf2338"/><circle r="80" fill="#e23a4d"/><path d="M-66-30A73 73 0 0 1-8-72" fill="none" stroke="#ff9aa5" stroke-width="6" stroke-linecap="round"/></svg><div><b class="num" id="n-beer">–</b><span>ngày liên tiếp</span></div></div>
+  <p id="s-beer">Đang mở dữ liệu</p><p id="r-beer"></p></section>
+ <section class="half late" aria-live="polite"><h2>Không ăn khuya</h2>
+  <div class="pic"><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="100" fill="#4b2f78"/><circle r="90" fill="#fff0c2"/><path d="M0-90A90 90 0 0 1 0 90A104 104 0 0 0 36 0A104 104 0 0 0 0-90" fill="#f3d995"/><g fill="#f0d692"><circle cx="-48" cy="-46" r="11"/><circle cx="-62" cy="28" r="7"/><circle cx="-14" cy="68" r="10"/><circle cx="20" cy="-68" r="6"/></g><g fill="#fff"><circle cx="-100" cy="-86" r="2.5"/><circle cx="102" cy="-78" r="3"/><circle cx="104" cy="82" r="2.5"/><circle cx="-96" cy="92" r="3"/></g></svg><div><b class="num" id="n-late">–</b><span>ngày liên tiếp</span></div></div>
+  <p id="s-late">Đang mở dữ liệu</p><p id="r-late"></p></section>
+</div>
+<main>
+<p id="msg" role="status" hidden style="background:var(--red);color:#fff;padding:12px 16px;border-radius:12px;margin-top:16px"></p>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding-block:26px 32px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>section{display:grid;gap:14px;align-content:start}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center}
+.nav button{padding:0}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;gap:8px;align-items:center;font-weight:600}
+.ask button[aria-pressed=true][data-v="0"]{background:var(--night);border-color:var(--night);color:#fff}
+.ask button.b[aria-pressed=true][data-v="0"]{background:var(--beer);border-color:#b57900;color:#2a1838}
+.ask button[aria-pressed=true][data-v="1"]{background:var(--red);border-color:var(--red);color:#fff}
+#miss{background:var(--soft);padding:14px;border-radius:14px;display:grid;gap:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;text-align:center}
+.cal small{font-size:14px;color:var(--mute)}
+.cal button{padding:6px 0 8px;border:0;border-radius:0;background:var(--soft);display:grid;gap:4px;align-content:start;min-height:78px;line-height:1.2}
+.cal button b{justify-self:center;min-width:30px;line-height:28px;border-radius:15px;font-weight:600}
+.cal button.now b{box-shadow:inset 0 0 0 2px var(--red)}
+.cal button[aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.cal button:focus-visible{outline-offset:-3px}
+.cal i{height:20px;font:700 14px/20px "Be Vietnam Pro",sans-serif;display:grid;place-items:center}
+.cal i.on{margin-inline:0}.cal i.st{margin-left:12%;border-radius:10px 0 0 10px}.cal i.en{margin-right:12%;border-radius:0 10px 10px 0}.cal i.st.en{border-radius:10px}
+.cal i.beer.on{background:var(--beer);color:#2a1838}.cal i.late.on{background:var(--band);color:var(--bandink)}
+@media(min-width:761px){.cal button{min-height:92px}}
+.cal svg,.key svg{width:14px;height:14px;flex:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+.key span{display:flex;gap:6px;align-items:center}
+</style>
+<div class="two">
+<section aria-labelledby="m-name">
+ <div class="nav"><button id="m-prev" aria-label="Tháng trước">‹</button><h2 id="m-name"></h2><button id="m-next" aria-label="Tháng sau">›</button></div>
+ <div class="cal" id="cal"></div>
+ <div class="key" id="key"></div>
+</section>
+<section class="edit" aria-labelledby="h-log"><h2 id="h-log">Ghi ngày</h2>
+ <div class="nav"><button id="d-prev" aria-label="Ngày trước">‹</button><b id="d-name"></b><button id="d-next" aria-label="Ngày sau">›</button></div>
+ <div class="ask"><span>Uống bia?</span><button class="b" data-h="beer" data-v="0">Không</button><button class="b" data-h="beer" data-v="1">Có</button></div>
+ <div class="ask"><span>Ăn khuya?</span><button data-h="late" data-v="0">Không</button><button data-h="late" data-v="1">Có</button></div>
+ <label>Ghi chú<br><input id="note" maxlength="120" placeholder="Ví dụ: tiệc công ty" style="width:100%"></label>
+ <div class="row"><button id="undo" disabled>Hoàn tác</button><span id="saved" role="status" style="color:var(--mute)">Bấm lại nút đang chọn để bỏ ghi.</span></div>
+ <div id="miss" hidden><b>Những ngày chưa ghi đủ</b><div class="row" id="miss-list"></div></div>
+</section>
+</div>
+<style>
+#brag{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:8px 36px}
+#brag canvas{width:100%;border-radius:18px;display:block}
+@media(max-width:600px){#brag{grid-template-columns:minmax(0,1fr)}#brag canvas{max-width:340px;margin:auto}}
+#brag>div{display:grid;gap:14px}
+.main{background:var(--red);border-color:var(--red);color:#fff}
+details{border-top:1.5px solid var(--soft);padding-block:14px 40px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="edit" id="brag" aria-labelledby="h-brag">
+ <canvas id="card" width="1080" height="1350" role="img" aria-label="Ảnh khoe chuỗi ngày"></canvas>
+ <div><h2 id="h-brag">Khoe thành tích</h2>
+  <label>Đưa vào ảnh<br><select id="what" style="width:100%;max-width:320px"><option value="both">Cả hai thói quen</option><option value="beer">Chỉ không uống bia</option><option value="late">Chỉ không ăn khuya</option></select></label>
+  <div class="row"><button class="main" id="save">Lưu ảnh</button><button id="copy">Chép lời khoe</button><button id="link">Chép link xem</button></div>
+  <p id="brag-msg" role="status" style="color:var(--mute)">Ảnh chỉ có số ngày liên tiếp. Link xem hiện cả lịch, gồm ngày lỡ, nhưng không có ghi chú.</p></div>
+</section>
+<details class="edit"><summary>Đã kiêng từ trước? Ghi một khoảng ngày</summary>
+ <div class="row" style="align-items:end">
+  <label>Thói quen<br><select id="f-h"><option value="beer">Không uống bia</option><option value="late">Không ăn khuya</option><option value="both">Cả hai</option></select></label>
+  <label>Từ ngày<br><input type="date" id="f-a"></label><label>Đến ngày<br><input type="date" id="f-b"></label>
+  <button id="f-go">Ghi khoảng này</button></div>
+ <p style="color:var(--mute);margin-top:10px">Chỉ điền vào ngày còn trống. Ngày đã ghi được giữ nguyên.</p>
+</details>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),H=['beer','late'],NAME={beer:'không uống bia',late:'không ăn khuya'};
+const p2=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const at=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c,12)};
+const add=(k,n)=>{const d=at(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),dm=k=>k.slice(8)+'/'+k.slice(5,7),dmy=k=>dm(k)+'/'+k.slice(0,4);
+const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],MARKS=[3,7,14,21,30,60,100,150,200,300,365,500,730,1000];
+let months={},ready=false,edit=false,busy=0,sel=add(today(),-1),mon=sel.slice(0,7),last=null,chain=Promise.resolve();
+const rec=k=>months[k.slice(0,7)]?.days?.[k.slice(8)]||{};
+const val=(k,h)=>{const v=rec(k)[h];return v===0||v===1?v:null};
+
+/* Hình nắp chai: 21 răng cưa */
+const cap=(()=>{let s='';for(let i=0;i<=252;i++){const a=i/252*Math.PI*2,r=97+5*Math.cos(a*21);s+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}return s+'Z'})();
+document.querySelectorAll('.cap').forEach(e=>e.setAttribute('d',cap));
+
+function allDays(h){const o=[];for(const m of Object.keys(months).sort())for(const d of Object.keys(months[m].days||{}).sort()){const k=m+'-'+d;if(k<=today()&&val(k,h)!==null)o.push(k)}return o}
+/* Chuỗi tính lùi từ ngày ghi gần nhất; ngày trống hoặc ngày lỡ làm dừng chuỗi */
+function streak(h){
+  const a=allDays(h),end=a.at(-1);let best=0,run=0,prev=null;
+  for(const k of a){run=val(k,h)===0?(prev&&add(prev,1)===k?run+1:1):0;best=Math.max(best,run);prev=k}
+  return{n:run,best,end,start:run?add(end,1-run):null,any:a.length>0}}
+
+const mark=(h,v)=>{const c=h==='beer'?'var(--beer)':'var(--dot)';
+  return `<svg viewBox="-8 -8 16 16" aria-hidden="true">`+(v===0?`<circle r="7" fill="${c}"/>`:v===1?`<path d="M-5-5L5 5M5-5L-5 5" stroke="var(--x)" stroke-width="3"/>`:`<circle r="5.5" fill="none" stroke="var(--line)" stroke-dasharray="2 2"/>`)+'</svg>'};
+/* Dải màu nối các ngày liền nhau; ngày cuối dải ghi số ngày của chuỗi */
+const band=(h,k)=>{const v=val(k,h);if(v===null)return '<i></i>';if(v===1)return `<i>${mark(h,1)}</i>`;
+  const st=val(add(k,-1),h)!==0,en=val(add(k,1),h)!==0;let n=1;if(en)for(let j=add(k,-1);val(j,h)===0;j=add(j,-1))n++;
+  return `<i class="${h} on${st?' st':''}${en?' en':''}">${en?n:''}</i>`};
+const word=v=>v===0?'không':v===1?'có':'chưa ghi';
+
+function draw(){
+  const t=today();
+  for(const h of H){const s=streak(h);
+    $('n-'+h).textContent=ready?s.n:'–';
+    if(!ready)continue;
+    $('s-'+h).textContent=s.n?`Từ ${dmy(s.start)}`+(s.end<add(t,-1)?`, tính đến ${dm(s.end)}`:''):s.any?'Đang bắt đầu lại':edit?'Ghi ngày đầu tiên bên dưới':'Chưa có ngày nào được ghi';
+    const nx=MARKS.find(m=>m>s.n);
+    $('r-'+h).textContent=s.any?`Kỷ lục ${s.best} ngày`+(s.n&&nx?`. Còn ${nx-s.n} ngày tới mốc ${nx}`:''):''}
+  const w=WD[at(sel).getDay()];
+  $('d-name').textContent=(sel===t?'Hôm nay':sel===add(t,-1)?'Hôm qua':w)+', '+dmy(sel);
+  $('d-next').disabled=sel>=t;
+  document.querySelectorAll('.ask button').forEach(b=>{b.disabled=!ready;b.setAttribute('aria-pressed',val(sel,b.dataset.h)===+b.dataset.v)});
+  $('note').disabled=!ready;
+  if(document.activeElement!==$('note'))$('note').value=rec(sel).note||'';
+  /* ngày thiếu: từ ngày ghi đầu tiên tới hôm qua, tối đa 60 ngày */
+  const firsts=H.map(h=>allDays(h)[0]),miss=[];
+  for(let i=1;i<=60;i++){const k=add(t,-i);if(H.some((h,j)=>firsts[j]&&k>=firsts[j]&&val(k,h)===null))miss.push(k)}
+  $('miss').hidden=!ready||!miss.length;
+  $('miss-list').innerHTML=miss.slice(0,8).map(k=>`<button data-k="${k}">${dm(k)}</button>`).join('')+(miss.length>8?`<span>và ${miss.length-8} ngày nữa</span>`:'');
+  const[y,m]=mon.split('-').map(Number),lead=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate();
+  $('m-name').textContent=`Tháng ${m}, ${y}`;$('m-next').disabled=mon>=t.slice(0,7);
+  let s=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat(lead);
+  for(let d=1;d<=len;d++){const k=mon+'-'+p2(d);
+    s+=`<button data-k="${k}" ${k>t?'disabled':''} class="${k===t?'now':''}" aria-pressed="${edit&&k===sel}" aria-label="${dm(k)}: bia ${word(val(k,'beer'))}, ăn khuya ${word(val(k,'late'))}"><b>${d}</b>${H.map(h=>band(h,k)).join('')}</button>`}
+  const f=document.activeElement?.closest?.('#cal button')?.dataset.k;
+  $('cal').innerHTML=s;if(f)$('cal').querySelector(`[data-k="${f}"]`)?.focus();
+  $('f-a').max=$('f-b').max=t;
+  card()}
+$('key').innerHTML=`<span>${mark('beer',0)}Không bia</span><span>${mark('late',0)}Không ăn khuya</span><span>${mark('beer',1)}Lỡ</span><span>Số ở cuối dải là số ngày liên tiếp</span>`;
+
+function picked(){const w=$('what').value;return H.filter(h=>w==='both'||w===h).map(h=>({h,...streak(h)}))}
+function card(){
+  const c=$('card'),x=c.getContext('2d'),W=1080,A=picked(),hh=1350/A.length;
+  x.textAlign='center';
+  A.forEach((a,i)=>{const beer=a.h==='beer',cy=i*hh+hh*(A.length>1?.39:.42),R=A.length>1?205:360;
+    x.fillStyle=beer?'#ffc02e':'#3a2260';x.fillRect(0,i*hh,W,hh);
+    x.save();x.translate(W/2,cy);x.scale(R/100,R/100);
+    if(beer){const P=new Path2D(cap);x.save();x.translate(4,6);x.fillStyle='#d99200';x.fill(P);x.restore();x.fillStyle='#cf2338';x.fill(P);x.fillStyle='#e23a4d';x.beginPath();x.arc(0,0,80,0,7);x.fill()}
+    else{for(const[r,f]of[[104,'#4b2f78'],[94,'#fff0c2']]){x.fillStyle=f;x.beginPath();x.arc(0,0,r,0,7);x.fill()}
+      x.fillStyle='#f0d692';for(const[p,q,r]of[[-52,-50,11],[-68,26,7],[-16,74,9],[24,-74,6]]){x.beginPath();x.arc(p,q,r,0,7);x.fill()}}
+    x.fillStyle=beer?'#fff':'#3a2260';const n=ready?String(a.n):'–';
+    x.font=`800 ${n.length>2?76:96}px "Baloo 2",sans-serif`;x.fillText(n,0,26);
+    x.font='600 15px "Be Vietnam Pro",sans-serif';x.fillText('ngày liên tiếp',0,50);x.restore();
+    x.fillStyle=beer?'#2a1838':'#fff';
+    x.font='800 68px "Baloo 2",sans-serif';x.fillText(beer?'Không uống bia':'Không ăn khuya',W/2,(i+1)*hh-(a.n?92:60));
+    if(a.n){x.font='400 32px "Be Vietnam Pro",sans-serif';x.fillText(`${dmy(a.start)} đến ${dmy(a.end)}`,W/2,(i+1)*hh-40)}});
+  const none=!ready||!A.some(a=>a.n);$('save').disabled=none;$('copy').disabled=none}
+const say=t=>$('brag-msg').textContent=t;
+$('what').onchange=card;
+$('copy').onclick=async()=>{const t='Mình đã '+picked().filter(a=>a.n).map(a=>`${NAME[a.h]} ${a.n} ngày liên tiếp`).join(' và ')+'!';
+  try{await navigator.clipboard.writeText(t);say('Đã chép: '+t)}catch{say(t)}};
+$('save').onclick=()=>$('card').toBlob(async b=>{
+  const f=new File([b],`chuoi-ngay-${today()}.png`,{type:'image/png'});
+  /* điện thoại: mở bảng chia sẻ (Zalo, Facebook, lưu ảnh); máy tính: tải về */
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000);say('Đã lưu ảnh.')},'image/png');
+$('link').onclick=async()=>{const u=location.origin+'/';try{await navigator.clipboard.writeText(u);say('Đã chép link chỉ xem: '+u)}catch{say(u)}};
+
+/* Mã sửa nằm sau dấu # nên không gửi kèm địa chỉ và không vào nhật ký máy chủ */
+const code=()=>new URLSearchParams(location.hash.slice(1)).get('sua')||'',head=()=>code()?{'X-Edit-Key':code()}:{};
+async function load(){
+  if(busy)return;
+  try{const q=await fetch('/api/months',{headers:head()});if(!q.ok)throw 0;const j=await q.json();if(busy)return;
+    months=j.months;edit=j.edit;ready=true;document.body.classList.toggle('view',!edit);
+    err(code()&&!edit?'Mã sửa không đúng, trang đang ở chế độ chỉ xem.':'')}
+  catch{err(ready?'Chưa cập nhật được, số có thể đã cũ.':'Chưa tải được dữ liệu. Kiểm tra mạng rồi mở lại trang.')}
+  draw()}
+const err=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+/* changes: {ngày:{beer,late,note}}; gộp theo tháng, ghi lần lượt */
+function write(changes,note){
+  if(!ready||!edit)return;
+  const before={},by={};
+  for(const k in changes){const o=rec(k);before[k]={};for(const f in changes[k])before[k][f]=o[f]??null;
+    (by[k.slice(0,7)]??={})[k.slice(8)]=changes[k]}
+  $('saved').textContent='Đang lưu';
+  busy++;
+  chain=chain.then(async()=>{const q=await fetch('/api/days',{method:'POST',headers:{...head(),'Content-Type':'application/json'},body:JSON.stringify({changes})});
+    if(!q.ok)throw 0;
+    for(const m in by){const d=((months[m]??={}).days??={});for(const x in by[m])d[x]={...d[x],...by[m][x]}}
+    last=before;$('undo').disabled=false;$('saved').textContent=note;err('');draw()})
+   .catch(()=>{$('saved').textContent='Chưa lưu được';err('Chưa lưu được thay đổi vừa rồi. Kiểm tra mạng rồi bấm lại.')}).finally(()=>busy--)}
+$('undo').onclick=()=>{const b=last;last=null;$('undo').disabled=true;write(b,'Đã hoàn tác.')};
+document.querySelectorAll('.ask button').forEach(b=>b.onclick=()=>{const h=b.dataset.h,v=+b.dataset.v;write({[sel]:{[h]:val(sel,h)===v?null:v}},`Đã lưu ngày ${dm(sel)}.`)});
+$('note').onchange=()=>write({[sel]:{note:$('note').value.trim()||null}},`Đã lưu ghi chú ngày ${dm(sel)}.`);
+const go=k=>{if(k>today())return;if(document.activeElement===$('note'))$('note').blur();sel=k;mon=k.slice(0,7);draw()};
+$('d-prev').onclick=()=>go(add(sel,-1));$('d-next').onclick=()=>go(add(sel,1));
+const turn=n=>{const[y,m]=mon.split('-').map(Number);mon=key(new Date(y,m-1+n,1,12)).slice(0,7);draw()};
+$('m-prev').onclick=()=>turn(-1);$('m-next').onclick=()=>turn(1);
+for(const i of['cal','miss-list'])$(i).onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k&&edit)go(k)};
+$('f-go').onclick=()=>{const a=$('f-a').value,b=$('f-b').value,hs=$('f-h').value==='both'?H:[$('f-h').value],o={};
+  if(!a||!b||a>b||b>today())return err('Chọn ngày bắt đầu trước ngày kết thúc, và không chọn ngày tương lai.');
+  if((at(b)-at(a))/864e5>1100)return err('Mỗi lần ghi tối đa khoảng 3 năm.');
+  let n=0;for(let k=a;k<=b;k=add(k,1))for(const h of hs)if(val(k,h)===null){(o[k]??={})[h]=0;n++}
+  err('');if(n)write(o,`Đã ghi ${Object.keys(o).length} ngày.`);else $('saved').textContent='Không có ngày trống nào trong khoảng này.'};
+
+draw();document.fonts?.load('800 90px "Baloo 2"').then(()=>document.fonts.ready).then(card).catch(()=>{});
+load();addEventListener('hashchange',load);setInterval(()=>{if(!document.hidden)load()},60000);
+/* sang ngày mới khi trang mở lâu */
+let day=today();document.addEventListener('visibilitychange',()=>{if(document.hidden)return;load();if(day!==today()){day=today();go(add(day,-1))}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: Deploy chuoi-ngay (Cloud Run)
+
+# Mỗi lần main thay đổi: deploy trang chuỗi ngày lên Cloud Run.
+# Chạy tay: tab Actions → Deploy chuoi-ngay → Run workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-chuoi-ngay
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiểm tra cú pháp
+        run: python3 -m py_compile main.py
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/33892436206/locations/global/workloadIdentityPools/github/providers/webapp
+          service_account: gh-deploy@project-8eee914b-7dc8-436e-9ed.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      # Mã sửa nằm trong Secret Manager (chuoi-ngay-edit-key), không có trong repo.
+      - name: Deploy
+        run: |
+          gcloud run deploy chuoi-ngay --source . --region asia-southeast1 --quiet \
+            --service-account chuoi-ngay@project-8eee914b-7dc8-436e-9ed.iam.gserviceaccount.com \
+            --allow-unauthenticated --max-instances 2 --memory 256Mi \
+            --set-secrets EDIT_KEY=chuoi-ngay-edit-key:latest
+          echo "Link xem: $(gcloud run services describe chuoi-ngay --region asia-southeast1 --format='value(status.url)')"
